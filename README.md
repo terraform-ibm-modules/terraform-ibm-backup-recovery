@@ -28,6 +28,11 @@ Use this module to automate BRS setup in IBM Cloud with Terraform.
     </ul>
     ℹ️ Ctrl/Cmd+Click or right-click on the Schematics deploy button to open in a new tab.
   </li>
+  <li><a href="https://github.com/terraform-ibm-modules/terraform-ibm-backup-recovery/tree/main/solutions">Deployable Architectures</a>
+    <ul>
+      <li><a href="https://github.com/terraform-ibm-modules/terraform-ibm-backup-recovery/tree/main/solutions/fully-configurable">Cloud automation for Backup and Recovery (Fully configurable)</a></li>
+    </ul>
+  </li>
   <li><a href="#contributing">Contributing</a></li>
 </ul>
 <!-- END OVERVIEW HOOK -->
@@ -106,6 +111,7 @@ You need the following permissions to run this module:
 | [terraform_data.install_dependencies](https://registry.terraform.io/providers/hashicorp/terraform/latest/docs/resources/data) | resource |
 | [terraform_data.token_rotation_trigger](https://registry.terraform.io/providers/hashicorp/terraform/latest/docs/resources/data) | resource |
 | [time_rotating.token_rotation](https://registry.terraform.io/providers/hashicorp/time/latest/docs/resources/rotating) | resource |
+| [ibm_backup_recovery_connectors_metadata.connectors_metadata](https://registry.terraform.io/providers/IBM-Cloud/ibm/latest/docs/data-sources/backup_recovery_connectors_metadata) | data source |
 | [ibm_backup_recovery_data_source_connections.connections](https://registry.terraform.io/providers/IBM-Cloud/ibm/latest/docs/data-sources/backup_recovery_data_source_connections) | data source |
 | [ibm_backup_recovery_protection_policies.existing_policies](https://registry.terraform.io/providers/IBM-Cloud/ibm/latest/docs/data-sources/backup_recovery_protection_policies) | data source |
 | [ibm_iam_access_tag.access_tag](https://registry.terraform.io/providers/IBM-Cloud/ibm/latest/docs/data-sources/iam_access_tag) | data source |
@@ -147,6 +153,7 @@ You need the following permissions to run this module:
 | <a name="output_brs_instance_status"></a> [brs\_instance\_status](#output\_brs\_instance\_status) | Current status of the BRS instance (e.g., active, provisioning, failed). |
 | <a name="output_connection_id"></a> [connection\_id](#output\_connection\_id) | Unique ID of the data source connection. Used to identify the connection in BRS for agent registration and management. |
 | <a name="output_connection_name"></a> [connection\_name](#output\_connection\_name) | Name of the data source connection. |
+| <a name="output_k8s_connector_info_list"></a> [k8s\_connector\_info\_list](#output\_k8s\_connector\_info\_list) | List of Kubernetes connector metadata entries from BRS (including Helm chart OCI references and tags). |
 | <a name="output_protection_policy_ids"></a> [protection\_policy\_ids](#output\_protection\_policy\_ids) | Map of newly created protection policy names to their IDs (does not include pre-existing policies). |
 | <a name="output_registration_token"></a> [registration\_token](#output\_registration\_token) | Registration token used to enroll data source connectors with the BRS connection. Expires in 24 hours. Must be kept secure. |
 | <a name="output_resolved_policy_ids"></a> [resolved\_policy\_ids](#output\_resolved\_policy\_ids) | Map of all policy names (both created and looked up) to their IDs. |

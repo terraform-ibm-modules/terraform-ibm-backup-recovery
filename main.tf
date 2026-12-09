@@ -206,6 +206,14 @@ resource "ibm_backup_recovery_connection_registration_token" "registration_token
   }
 }
 
+data "ibm_backup_recovery_connectors_metadata" "connectors_metadata" {
+  x_ibm_tenant_id = local.tenant_id
+  endpoint_type   = var.endpoint_type
+  instance_id     = local.backup_recovery_instance.guid
+  region          = local.brs_instance_region
+  service_name    = var.service_type
+}
+
 ##############################################################################
 # Protection Policy
 ##############################################################################

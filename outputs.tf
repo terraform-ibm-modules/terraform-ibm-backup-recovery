@@ -59,3 +59,8 @@ output "brs_instance_state" {
   description = "Current state of the BRS instance. For example, if the instance is deleted, it will return 'removed'."
   value       = try(local.backup_recovery_instance.state, null)
 }
+
+output "k8s_connector_info_list" {
+  description = "List of Kubernetes connector metadata entries from BRS (including Helm chart OCI references and tags)."
+  value       = try(data.ibm_backup_recovery_connectors_metadata.connectors_metadata.k8s_connector_info_list, [])
+}

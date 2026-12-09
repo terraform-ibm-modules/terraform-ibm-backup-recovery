@@ -1,0 +1,269 @@
+{
+  "products": [
+    {
+      "name": "deploy-arch-ibm-backup-recovery",
+      "label": "Cloud automation for Backup and Recovery",
+      "product_kind": "solution",
+      "tags": [
+        "ibm_created",
+        "target_terraform",
+        "terraform",
+        "solution",
+        "storage_backup",
+        "platform_engineering"
+      ],
+      "keywords": [
+        "backup",
+        "recovery",
+        "data protection",
+        "protection policy",
+        "data source connection",
+        "IaC",
+        "infrastructure as code",
+        "terraform",
+        "solution",
+        "ibm backup and recovery"
+      ],
+      "short_description": "Provisions an IBM Backup & Recovery Service instance, data source connection, and protection policies with a fully configurable option.",
+      "long_description": "This solution automates the setup of IBM Backup & Recovery Service on IBM Cloud. It can create a new Backup & Recovery Service instance or use an existing one, create or look up a data source connection, generate a self-rotating registration token for enrolling data source connectors, and create or look up protection policies with custom schedules, retention, and immutable (WORM) data locking.\n\nThe **fully configurable option** is designed for production-grade deployments that require fine-grained control and customization. It leverages the reusable Terraform IBM Module for Backup & Recovery to ensure consistency, best practices, and maintainability.\n\nYou can further extend this architecture by incorporating additional Terraform IBM Modules (https://github.com/terraform-ibm-modules) to add observability, enhanced security, compliance features, or other capabilities as needed.",
+      "offering_docs_url": "https://cloud.ibm.com/docs/backup-recovery",
+      "offering_icon_url": "https://raw.githubusercontent.com/terraform-ibm-modules/terraform-ibm-backup-recovery/main/images/backup-recovery-icon.svg",
+      "provider_name": "IBM",
+      "features": [
+        {
+          "title": "Backup & Recovery Service instance",
+          "description": "Creates a new IBM Backup & Recovery Service instance, or uses an existing one by CRN. Supports resource tags, access management tags, and customer-managed encryption through instance parameters. [Learn more](https://cloud.ibm.com/docs/backup-recovery)."
+        },
+        {
+          "title": "Data source connection and registration token",
+          "description": "Creates or looks up a data source connection for IKS, Red Hat OpenShift, VPC, or VMware environments, and generates a registration token that is rotated automatically before it expires."
+        },
+        {
+          "title": "Protection policies",
+          "description": "Creates or looks up protection policies with configurable schedules, retention, blackout windows, run timeouts, extended retention, and immutable (WORM) data locking."
+        }
+      ],
+      "support_details": "This product is in the community registry. As such support is handled through the originated repo. If you experience issues, please open an issue in the repository [here](https://github.com/terraform-ibm-modules/terraform-ibm-backup-recovery/issues). Please note this product is not supported via the IBM Cloud Support Center.",
+      "flavors": [
+        {
+          "label": "Fully configurable",
+          "name": "fully-configurable",
+          "index": 1,
+          "install_type": "fullstack",
+          "short_description": "Ideal for users who want flexibility with a reliable starting point.",
+          "working_directory": "solutions/fully-configurable",
+          "release_notes_url": "https://github.com/terraform-ibm-modules/terraform-ibm-backup-recovery/releases",
+          "iam_permissions": [
+            {
+              "role_crns": [
+                "crn:v1:bluemix:public:iam::::role:Viewer"
+              ],
+              "service_name": "resource-group",
+              "notes": "Viewer access on the target resource group."
+            },
+            {
+              "role_crns": [
+                "crn:v1:bluemix:public:iam::::role:Editor",
+                "crn:v1:bluemix:public:iam::::serviceRole:Manager"
+              ],
+              "service_name": "backup-recovery",
+              "notes": "Required to create and manage Backup and Recovery service instances, data source connections, registration tokens, and protection policies."
+            }
+          ],
+          "architecture": {
+            "features": [
+              {
+                "title": " ",
+                "description": "Configured to use IBM secure-by-default standards, but can be edited to fit your use case."
+              }
+            ],
+            "diagrams": [
+              {
+                "diagram": {
+                  "caption": "IBM Backup and Recovery Service with a data source connection and protection policies",
+                  "url": "https://raw.githubusercontent.com/terraform-ibm-modules/terraform-ibm-backup-recovery/main/reference-architectures/architecture_diagram.svg",
+                  "type": "image/svg+xml"
+                },
+                "description": "This architecture provisions an <b>IBM Backup & Recovery Service</b> instance, or uses an existing one, and configures a <b>data source connection</b> together with <b>protection policies</b>. A registration token, rotated automatically before it expires, is generated so that data source connectors can be enrolled with the connection.<br><br>Backups are stored in IBM Cloud Object Storage managed by the Backup & Recovery instance, with options for immutable storage (WORM) to meet compliance requirements."
+              }
+            ]
+          },
+          "configuration": [
+            {
+              "key": "ibmcloud_api_key",
+              "required": true
+            },
+            {
+              "key": "provider_visibility",
+              "display_name": "Provider Visibility",
+              "options": [
+                {
+                  "displayname": "Public",
+                  "value": "public"
+                },
+                {
+                  "displayname": "Private",
+                  "value": "private"
+                },
+                {
+                  "displayname": "Public and Private",
+                  "value": "public-and-private"
+                }
+              ]
+            },
+            {
+              "key": "existing_brs_instance_crn",
+              "display_name": "Backup Recovery Service Instance",
+              "type": "string",
+              "custom_config": {
+                "type": "platform_resource",
+                "grouping": "deployment",
+                "original_grouping": "deployment",
+                "config_constraints": {
+                  "resourceType": "backup-recovery",
+                  "selection": "single_select",
+                  "valueType": "crn"
+                }
+              }
+            },
+            {
+              "key": "instance_name",
+              "display_name": "Backup Recovery Service Instance Name"
+            },
+            {
+              "key": "region",
+              "display_name": "Region - Backup & Recovery Instance"
+            },
+            {
+              "key": "resource_group_id",
+              "required": true,
+              "display_name": "Resource Group",
+              "custom_config": {
+                "type": "resource_group",
+                "grouping": "deployment",
+                "original_grouping": "deployment",
+                "config_constraints": {
+                  "identifier": "rg_id"
+                }
+              }
+            },
+            {
+              "key": "service_type",
+              "display_name": "Backup Recovery Service Type",
+              "options": [
+                {
+                  "displayname": "Production (backup-recovery)",
+                  "value": "backup-recovery"
+                },
+                {
+                  "displayname": "Test (backup-recovery-tests)",
+                  "value": "backup-recovery-tests"
+                }
+              ]
+            },
+            {
+              "key": "service_endpoints",
+              "display_name": "Service Endpoints",
+              "options": [
+                {
+                  "displayname": "Public",
+                  "value": "public"
+                },
+                {
+                  "displayname": "Private",
+                  "value": "private"
+                },
+                {
+                  "displayname": "Public and Private",
+                  "value": "public-and-private"
+                }
+              ]
+            },
+            {
+              "key": "endpoint_type",
+              "display_name": "Backup Recovery Service Endpoint Type",
+              "options": [
+                {
+                  "displayname": "Public",
+                  "value": "public"
+                },
+                {
+                  "displayname": "Private",
+                  "value": "private"
+                }
+              ]
+            },
+            {
+              "key": "parameters_json",
+              "display_name": "Instance Parameters (JSON)"
+            },
+            {
+              "key": "resource_tags",
+              "display_name": "Resource Tags"
+            },
+            {
+              "key": "access_tags",
+              "display_name": "Access Tags"
+            },
+            {
+              "key": "connection_name",
+              "display_name": "Data Source Connection Name"
+            },
+            {
+              "key": "create_new_connection",
+              "display_name": "Create New Connection"
+            },
+            {
+              "key": "connection_env_type",
+              "display_name": "Connection Environment Type",
+              "options": [
+                {
+                  "displayname": "IKS VPC",
+                  "value": "kIksVpc"
+                },
+                {
+                  "displayname": "IKS Classic",
+                  "value": "kIksClassic"
+                },
+                {
+                  "displayname": "ROKS VPC",
+                  "value": "kRoksVpc"
+                },
+                {
+                  "displayname": "ROKS Classic",
+                  "value": "kRoksClassic"
+                }
+              ]
+            },
+            {
+              "key": "token_rotation_hours",
+              "display_name": "Registration Token Rotation (Hours)"
+            },
+            {
+              "key": "install_required_binaries",
+              "display_name": "Install Required Binaries"
+            },
+            {
+              "key": "policies",
+              "display_name": "Protection Policies",
+              "custom_config": {
+                "type": "code_editor",
+                "grouping": "deployment",
+                "original_grouping": "deployment",
+                "config_constraints": {
+                  "supportedLanguages": [
+                    "hcl"
+                  ]
+                }
+              }
+            }
+          ],
+          "dependencies": [],
+          "dependency_version_2": true,
+          "terraform_version": "1.12.2",
+          "ignore_readme": true
+        }
+      ]
+    }
+  ]
+}
