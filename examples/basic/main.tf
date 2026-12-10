@@ -28,9 +28,6 @@ module "brs" {
   service_endpoints         = var.service_endpoints
   service_type              = var.service_type
   parameters_json           = var.parameters_json
-  # Rotation is disabled by default (null). Pinned to 20 here to keep token rotation
-  # covered by the basic example and the upgrade test.
-  token_rotation_hours = 20
   policies = [{
     name                      = "${var.prefix}-policy"
     create_new_policy         = true
