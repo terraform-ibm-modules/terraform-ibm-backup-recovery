@@ -143,12 +143,12 @@ variable "install_required_binaries" {
 variable "token_rotation_hours" {
   type        = number
   default     = 20
-  description = "Hours between registration token rotations. Must be less than the BRS token lifetime (24 h) to eliminate the race window between token expiry and DSC scale-up. See guide section 7.5.2."
-  nullable    = false
+  description = "Hours between registration token rotations. Must be less than the BRS token lifetime (24 h) to eliminate the race window between token expiry and DSC scale-up. See guide section 7.5.2. Set to `null` to disable rotation, so the token is created once and never replaced."
+  nullable    = true
 
   validation {
-    condition     = var.token_rotation_hours >= 1 && var.token_rotation_hours <= 23
-    error_message = "token_rotation_hours must be between 1 and 23."
+    condition     = var.token_rotation_hours == null ? true : (var.token_rotation_hours >= 1 && var.token_rotation_hours <= 23)
+    error_message = "token_rotation_hours must be null (rotation disabled) or between 1 and 23."
   }
 }
 

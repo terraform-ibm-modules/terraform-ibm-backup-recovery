@@ -28,6 +28,7 @@ module "brs" {
   service_endpoints         = var.service_endpoints
   service_type              = var.service_type
   parameters_json           = var.parameters_json
+  token_rotation_hours      = var.token_rotation_hours
   policies = [{
     name                      = "${var.prefix}-policy"
     create_new_policy         = true

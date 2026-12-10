@@ -63,3 +63,10 @@ variable "parameters_json" {
   description = "Optional JSON string to configure the Backup Recovery Service instance. Example: jsonencode({ key1 = \"value1\", nested = { enabled = true } })"
   default     = null
 }
+
+variable "token_rotation_hours" {
+  type        = number
+  description = "Hours between registration token rotations (1-23). Set to `null` to disable rotation so the token is created once and never replaced."
+  default     = 20
+  nullable    = true
+}
