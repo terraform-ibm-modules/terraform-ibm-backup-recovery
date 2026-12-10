@@ -145,13 +145,13 @@ variable "connection_env_type" {
 
 variable "token_rotation_hours" {
   type        = number
-  description = "Hours between registration token rotations. Must be less than the 24 hour token lifetime. Allowed values are 1 to 23."
+  description = "Hours between registration token rotations. Must be less than the 24 hour token lifetime. Allowed values are 1 to 23. Set to `null` to disable rotation, so the token is created once and never replaced."
   default     = 20
-  nullable    = false
+  nullable    = true
 
   validation {
-    condition     = var.token_rotation_hours >= 1 && var.token_rotation_hours <= 23
-    error_message = "token_rotation_hours must be between 1 and 23."
+    condition     = var.token_rotation_hours == null ? true : (var.token_rotation_hours >= 1 && var.token_rotation_hours <= 23)
+    error_message = "token_rotation_hours must be null (rotation disabled) or between 1 and 23."
   }
 }
 

@@ -165,8 +165,10 @@ resource "terraform_data" "cleanup_connectors" {
   depends_on = [ibm_backup_recovery_data_source_connection.connection]
 }
 
+# Rotation is optional. Set token_rotation_hours to null to create the registration token
+# once and never rotate (or replace) it afterwards.
 resource "time_rotating" "token_rotation" {
-  count          = local.create_registration_token ? 1 : 0
+  count          = local.create_registration_token && var.token_rotation_hours != null ? 1 : 0
   rotation_hours = var.token_rotation_hours
 
   lifecycle {
@@ -186,7 +188,7 @@ resource "terraform_data" "token_rotation_trigger" {
   count = local.create_registration_token ? 1 : 0
 
   triggers_replace = {
-    rotation = time_rotating.token_rotation[0].rotation_rfc3339
+    rotation = try(time_rotating.token_rotation[0].rotation_rfc3339, null)
   }
 }
 
