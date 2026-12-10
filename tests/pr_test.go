@@ -54,23 +54,6 @@ func TestRunBasicExample(t *testing.T) {
 	assert.NotNil(t, output, "Expected some output")
 }
 
-// Consistency test for the basic example with token rotation disabled.
-// token_rotation_hours = null must create the registration token once and leave
-// no pending changes on the follow-up plan.
-func TestRunBasicExampleNoTokenRotation(t *testing.T) {
-	t.Parallel()
-
-	options := setupOptions(t, "brs-notr", basicExampleDir, testRegion, map[string]interface{}{
-		"service_type":         testServiceType,
-		"parameters_json":      testCustomProvCode,
-		"token_rotation_hours": nil,
-	})
-
-	output, err := options.RunTestConsistency()
-	assert.Nil(t, err, "This should not have errored")
-	assert.NotNil(t, output, "Expected some output")
-}
-
 // Upgrade test (using basic example).
 func TestRunUpgradeExample(t *testing.T) {
 	t.Parallel()
@@ -99,5 +82,25 @@ func TestRunExistingInstance(t *testing.T) {
 
 	output, err := existingBrsOptions.RunTestConsistency()
 	assert.Nil(t, err, "existing-brs example with existing instance should succeed")
+	assert.NotNil(t, output, "Expected output from existing-brs example")
+}
+
+// Consistency test for the existing-brs example with token rotation disabled.
+// Reuses the existing BRS instance (no new instance is created, to save quota).
+// token_rotation_hours = null must create the registration token once and leave
+// no pending changes on the follow-up plan.
+func TestRunExistingInstanceNoTokenRotation(t *testing.T) {
+	t.Parallel()
+
+	existingBrsVars := map[string]interface{}{
+		"existing_brs_instance_crn": existingBrsInstanceCRN,
+		"region":                    "au-syd",
+		"token_rotation_hours":      nil,
+	}
+
+	options := setupOptions(t, "brs-exist-notr", existingBrsExampleDir, "au-syd", existingBrsVars)
+
+	output, err := options.RunTestConsistency()
+	assert.Nil(t, err, "existing-brs example with token rotation disabled should succeed")
 	assert.NotNil(t, output, "Expected output from existing-brs example")
 }

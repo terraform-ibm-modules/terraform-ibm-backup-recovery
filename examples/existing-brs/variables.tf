@@ -39,3 +39,10 @@ variable "connection_env_type" {
   default     = null
   description = "Type of the data source connection. Set to `null` for VPC and VMware data source connections. Required for IKS/ROKS cluster connections — allowed values are: 'kIksVpc', 'kIksClassic', 'kRoksVpc', 'kRoksClassic'."
 }
+
+variable "token_rotation_hours" {
+  type        = number
+  description = "Hours between registration token rotations (1-23). Set to `null` to disable rotation so the token is created once and never replaced."
+  default     = 20
+  nullable    = true
+}

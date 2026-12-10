@@ -27,4 +27,5 @@ module "brs" {
   ibmcloud_api_key          = var.ibmcloud_api_key
   resource_tags             = var.resource_tags
   connection_env_type       = var.connection_env_type
+  token_rotation_hours      = var.token_rotation_hours
 }
