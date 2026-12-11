@@ -145,6 +145,7 @@ You need the following permissions to run this module:
 
 | Name | Description |
 | ---- | ----------- |
+| <a name="output_brs_connector_metadata"></a> [brs\_connector\_metadata](#output\_brs\_connector\_metadata) | List of Kubernetes connector metadata entries from BRS (including Helm chart OCI references and tags). |
 | <a name="output_brs_instance"></a> [brs\_instance](#output\_brs\_instance) | Details of the BRS instance. |
 | <a name="output_brs_instance_crn"></a> [brs\_instance\_crn](#output\_brs\_instance\_crn) | CRN of the BRS instance. |
 | <a name="output_brs_instance_dashboard_url"></a> [brs\_instance\_dashboard\_url](#output\_brs\_instance\_dashboard\_url) | Cluster endpoint URL for the BRS instance. Use this to access the service console. |
@@ -153,7 +154,6 @@ You need the following permissions to run this module:
 | <a name="output_brs_instance_status"></a> [brs\_instance\_status](#output\_brs\_instance\_status) | Current status of the BRS instance (e.g., active, provisioning, failed). |
 | <a name="output_connection_id"></a> [connection\_id](#output\_connection\_id) | Unique ID of the data source connection. Used to identify the connection in BRS for agent registration and management. |
 | <a name="output_connection_name"></a> [connection\_name](#output\_connection\_name) | Name of the data source connection. |
-| <a name="output_k8s_connector_info_list"></a> [k8s\_connector\_info\_list](#output\_k8s\_connector\_info\_list) | List of Kubernetes connector metadata entries from BRS (including Helm chart OCI references and tags). |
 | <a name="output_protection_policy_ids"></a> [protection\_policy\_ids](#output\_protection\_policy\_ids) | Map of newly created protection policy names to their IDs (does not include pre-existing policies). |
 | <a name="output_registration_token"></a> [registration\_token](#output\_registration\_token) | Registration token used to enroll data source connectors with the BRS connection. Expires in 24 hours. Must be kept secure. |
 | <a name="output_resolved_policy_ids"></a> [resolved\_policy\_ids](#output\_resolved\_policy\_ids) | Map of all policy names (both created and looked up) to their IDs. |
