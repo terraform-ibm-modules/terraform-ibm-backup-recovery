@@ -54,7 +54,7 @@ output "protection_policy_ids" {
   value       = module.backup_recovery.protection_policy_ids
 }
 
-output "k8s_connector_info_list" {
+output "brs_connector_metadata" {
   description = "List of Kubernetes connector metadata entries from BRS (including Helm chart OCI references and tags)."
-  value       = module.backup_recovery.k8s_connector_info_list
+  value       = module.backup_recovery.brs_connector_metadata
 }
